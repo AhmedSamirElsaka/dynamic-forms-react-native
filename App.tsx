@@ -5,13 +5,8 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { StatusBar, StyleSheet, useColorScheme } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { FormBuilder } from './src/components/FormBuilder';
 import { demoFormSchema } from './src/schemas';
 
@@ -29,7 +24,14 @@ function App() {
 function AppContent() {
   const handleSubmit = async (values: Record<string, any>) => {
     console.log('Form submitted:', values);
-    // Handle form submission
+
+    // Return a Promise that resolves after 3 seconds to test submitting state
+    return new Promise<void>(resolve => {
+      setTimeout(() => {
+        console.log('Form submitted successfully');
+        resolve(); // Resolve the promise to signal completion
+      }, 3000); // 3 seconds for testing
+    });
   };
 
   return (

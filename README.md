@@ -1,3 +1,24 @@
+# DynamicForm
+
+A React Native form builder library that allows you to create dynamic, configurable forms using JSON schemas.
+
+## Features
+
+- 📝 **Schema-driven forms**: Define forms using TypeScript/JSON schemas
+- 🎨 **Multiple field types**: Text, Number, Email, Select, Checkbox, and Repeater fields
+- ✅ **Built-in validation**: Configurable validation rules with custom messages
+- 🚩 **Feature flags**: Control field/section visibility and enablement
+- 🎨 **Dynamic styling**: Style forms, sections, and fields from JSON
+- 🔄 **Formik integration**: Powered by Formik for state management and validation
+- 📘 **TypeScript support**: Full type safety throughout
+- 🎯 **Fill Demo Data**: One-click button to fill forms with sample data for testing
+
+## Documentation
+
+For comprehensive documentation, architecture details, API reference, and usage examples, see **[DOCUMENTATION.md](./DOCUMENTATION.md)**.
+
+## Quick Start
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started

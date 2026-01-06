@@ -6,7 +6,6 @@
 export interface FeatureFlagConfig {
   visible?: boolean; // Field/section visible if ALL flags are true
   enabled?: boolean; // Field enabled if ALL flags are true
-  submitBehavior?: SubmitBehaviorFlags;
 }
 
 export interface SubmitBehaviorFlags {

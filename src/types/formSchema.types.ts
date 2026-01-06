@@ -3,8 +3,14 @@
  * Defines the structure for dynamic form schemas
  */
 
-import type { FeatureFlagConfig } from './featureFlags.types';
+import type {
+  FeatureFlagConfig,
+  SubmitBehaviorFlags,
+} from './featureFlags.types';
 import type { ValidationRule } from './validation.types';
+import type { FieldStyleConfig } from './styling.types';
+import type { SectionStyleConfig } from './styling.types';
+import type { FormStyleConfig } from './styling.types';
 
 export enum FieldType {
   TEXT = 'text',
@@ -30,6 +36,7 @@ export interface FieldSchema {
   repeatedFields?: FieldSchema[]; // For repeater fields - nested fields to repeat
   validation?: ValidationRule;
   featureFlags?: FeatureFlagConfig;
+  styles?: FieldStyleConfig; // Dynamic styling from JSON
 }
 
 export interface FormSection {
@@ -37,14 +44,17 @@ export interface FormSection {
   title?: string;
   description?: string;
   fields: FieldSchema[];
+  featureFlags?: FeatureFlagConfig; // Feature flags for entire section visibility
+  styles?: SectionStyleConfig; // Dynamic styling from JSON
 }
 
 export interface FormSchema {
   id?: string;
   title?: string;
-
   sections?: FormSection[];
   fields?: FieldSchema[]; // Fields at root level (if no sections)
   submitButtonText?: string;
   submittingButtonText?: string;
+  submitBehavior?: SubmitBehaviorFlags;
+  styles?: FormStyleConfig; // Dynamic styling from JSON
 }

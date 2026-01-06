@@ -3,8 +3,4 @@
  * Exports all form schemas
  */
 
-export {
-  demoFormSchema,
-  simpleDemoSchema,
-  featureFlagDemoSchema,
-} from './demoFormSchema';
+export { demoFormSchema } from './demoFormSchema';

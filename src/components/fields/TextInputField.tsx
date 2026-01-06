@@ -7,6 +7,7 @@ import React from 'react';
 import { TextInput, Text, View, StyleSheet } from 'react-native';
 import type { BaseFieldComponentProps } from './FieldComponentProps';
 import { FieldType } from '../../types/formSchema.types';
+import { convertViewStyle, convertTextStyle } from '../../utils/styling';
 
 export const TextInputField: React.FC<BaseFieldComponentProps> = ({
   field,
@@ -15,6 +16,7 @@ export const TextInputField: React.FC<BaseFieldComponentProps> = ({
   error,
   validation,
   featureFlags,
+  styles: dynamicStyles,
 }) => {
   // Apply feature flags
   const isVisible = featureFlags?.visible !== false;
@@ -55,15 +57,36 @@ export const TextInputField: React.FC<BaseFieldComponentProps> = ({
     }
   };
 
+  // Apply dynamic styles from JSON
+  const containerStyle = [
+    styles.container,
+    convertViewStyle(dynamicStyles?.container),
+  ].filter(Boolean);
+  const labelStyle = [
+    styles.label,
+    convertTextStyle(dynamicStyles?.label),
+  ].filter(Boolean);
+  const inputStyle = [
+    styles.input,
+    convertViewStyle(dynamicStyles?.input),
+    convertTextStyle(dynamicStyles?.input),
+    error && styles.inputError,
+    !isEnabled && styles.inputDisabled,
+  ].filter(Boolean);
+  const errorStyle = [
+    styles.errorText,
+    convertTextStyle(dynamicStyles?.error),
+  ].filter(Boolean);
+  const helperStyle = [
+    styles.helperText,
+    convertTextStyle(dynamicStyles?.helper),
+  ].filter(Boolean);
+
   return (
-    <View style={styles.container}>
-      {field.label && <Text style={styles.label}>{field.label}</Text>}
+    <View style={containerStyle}>
+      {field.label && <Text style={labelStyle}>{field.label}</Text>}
       <TextInput
-        style={[
-          styles.input,
-          error && styles.inputError,
-          !isEnabled && styles.inputDisabled,
-        ]}
+        style={inputStyle}
         value={displayValue}
         onChangeText={handleChangeText}
         placeholder={field.placeholder}
@@ -75,9 +98,9 @@ export const TextInputField: React.FC<BaseFieldComponentProps> = ({
         autoCorrect={false}
         autoComplete={isEmailType ? 'email' : undefined}
       />
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error && <Text style={errorStyle}>{error}</Text>}
       {validation?.message && !error && (
-        <Text style={styles.helperText}>{validation.message}</Text>
+        <Text style={helperStyle}>{validation.message}</Text>
       )}
     </View>
   );

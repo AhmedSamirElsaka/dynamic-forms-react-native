@@ -114,21 +114,6 @@ export const createYupSchema = (
     }
   }
 
-  // Apply custom validation
-  if (rule.custom) {
-    schema = schema.test(
-      'custom',
-      rule.message || 'Validation failed',
-      function (value) {
-        const result = rule.custom!(value);
-        if (result === undefined || result === null || result === '') {
-          return true;
-        }
-        return this.createError({ message: result });
-      },
-    );
-  }
-
   // Handle repeater-specific validation
   if (type === FieldType.REPEATER) {
     if (rule.repeaterMinItems !== undefined) {
